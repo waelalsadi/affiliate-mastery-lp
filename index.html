@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Affiliate Mastery — احترف التسويق بالعمولة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  font-family:'Noto Kufi Arabic','Inter',sans-serif;
+  background:linear-gradient(180deg,#FDF8F0 0%,#F0E6D3 100%);
+  color:#1A1A1A;
+  direction:rtl;
+  overflow-x:hidden;
+  line-height:1.7;
+}
+a { text-decoration:none; color:inherit; }
+ul { list-style:none; }
+img { max-width:100%; display:block; }
+button { cursor:pointer; font-family:inherit; border:none; }
+
+/* ===== UTILITIES ===== */
+.container { max-width:1200px; margin:0 auto; padding:0 24px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal {
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== HEADER ===== */
+.header {
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 32px;
+  background:rgba(253,248,240,.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(200,137,46,.12);
+  position:relative;
+  z-index:100;
+}
+.header__logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:1.15rem;
+  color:#1A1A1A;
+}
+.header__logo svg { flex-shrink:0; }
+.header__nav { display:flex; align-items:center; gap:28px; }
+.header__nav a {
+  font-size:.88rem;
+  font-weight:500;
+  color:#555;
+  transition:color .25s;
+}
+.header__nav a:hover { color:#C8892E; }
+.header__cta {
+  background:linear-gradient(135deg,#C8892E,#D4993F);
+  color:#fff;
+  padding:9px 22px;
+  border-radius:8px;
+  font-weight:600;
+  font-size:.88rem;
+  transition:transform .25s, box-shadow .25s;
+}
+.header__cta:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(200,137,46,.35); }
+.mobile-menu-btn { display:none; background:none; }
+
+/* ===== HERO ===== */
+.hero {
+  padding:80px 0 60px;
+  background:radial-gradient(ellipse at 30% 20%,rgba(200,137,46,.08) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 80%,rgba(45,122,79,.06) 0%,transparent 50%),
+             linear-gradient(180deg,#FDF8F0,#F0E6D3);
+}
+.hero__grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+}
+.hero__content { order:2; }
+.hero__eyebrow {
+  display:inline-block;
+  background:rgba(200,137,46,.12);
+  color:#C8892E;
+  padding:5px 14px;
+  border-radius:20px;
+  font-size:.82rem;
+  font-weight:600;
+  margin-bottom:16px;
+}
+.hero__title {
+  font-size:2.8rem;
+  font-weight:900;
+  line-height:1.25;
+  margin-bottom:18px;
+}
+.hero__title .accent { color:#C8892E; }
+.hero__sub {
+  font-size:1.08rem;
+  color:#555;
+  margin-bottom:28px;
+  max-width:500px;
+  line-height:1.8;
+}
+.hero__buttons { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:24px; }
+.btn-primary {
+  background:linear-gradient(135deg,#C8892E,#D4993F);
+  color:#fff;
+  padding:14px 32px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:1rem;
+  transition:transform .25s, box-shadow .25s;
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,137,46,.35); }
+.btn-outline {
+  background:transparent;
+  color:#1A1A1A;
+  border:2px solid #C8892E;
+  padding:12px 28px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:1rem;
+  transition:background .25s, transform .25s;
+}
+.btn-outline:hover { background:rgba(200,137,46,.08); transform:translateY(-2px); }
+.hero__trust {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:rgba(255,255,255,.7);
+  backdrop-filter:blur(8px);
+  padding:8px 16px 8px 20px;
+  border-radius:40px;
+  border:1px solid rgba(200,137,46,.15);
+}
+.hero__avatars { display:flex; }
+.hero__avatar {
+  width:32px; height:32px;
+  border-radius:50%;
+  border:2px solid #FDF8F0;
+  margin-left:-10px;
+  background:linear-gradient(135deg,#E8DCC8,#C8892E);
+  display:flex; align-items:center; justify-content:center;
+  font-size:.65rem; color:#fff; font-weight:700;
+}
+.hero__avatar:first-child { margin-left:0; }
+.hero__trust-text { font-size:.82rem; color:#555; }
+.hero__trust-text strong { color:#1A1A1A; }
+
+/* Hero Mockup */
+.hero__mockup { order:1; display:flex; justify-content:center; }
+.mockup-card {
+  width:100%; max-width:420px;
+  background:linear-gradient(145deg,#1A1A1A 0%,#2a2a2a 100%);
+  border-radius:20px;
+  padding:32px;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 30px 60px rgba(0,0,0,.18);
+}
+.mockup-card::before {
+  content:'';
+  position:absolute;
+  top:-40%; right:-40%;
+  width:200px; height:200px;
+  background:radial-gradient(circle,rgba(200,137,46,.25),transparent 70%);
+  border-radius:50%;
+}
+.mockup-card__label {
+  font-size:.78rem;
+  color:rgba(255,255,255,.5);
+  margin-bottom:4px;
+}
+.mockup-card__amount {
+  font-size:2rem;
+  font-weight:900;
+  margin-bottom:24px;
+  font-family:'Inter','Noto Kufi Arabic',sans-serif;
+}
+.mockup-card__stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.mockup-stat {
+  background:rgba(255,255,255,.08);
+  border-radius:12px;
+  padding:14px 12px;
+  text-align:center;
+}
+.mockup-stat__value {
+  font-size:1.2rem;
+  font-weight:800;
+  color:#C8892E;
+  font-family:'Inter',sans-serif;
+}
+.mockup-stat__label {
+  font-size:.68rem;
+  color:rgba(255,255,255,.5);
+  margin-top:4px;
+}
+
+/* ===== LOGO MARQUEE ===== */
+.marquee-section {
+  padding:36px 0;
+  background:linear-gradient(180deg,#F0E6D3 0%,#E8DCC8 100%);
+  border-top:1px solid rgba(200,137,46,.1);
+  border-bottom:1px solid rgba(200,137,46,.1);
+  overflow:hidden;
+}
+.marquee-section__title {
+  text-align:center;
+  font-size:.82rem;
+  color:#888;
+  font-weight:500;
+  margin-bottom:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.marquee { display:flex; overflow:hidden; }
+.marquee__track {
+  display:flex;
+  align-items:center;
+  gap:60px;
+  animation:marquee 25s linear infinite;
+  white-space:nowrap;
+  padding:12px 0;
+}
+.marquee__item {
+  font-size:1.05rem;
+  font-weight:700;
+  color:#999;
+  flex-shrink:0;
+  letter-spacing:.5px;
+}
+@keyframes marquee {
+  0% { transform:translateX(0); }
+  100% { transform:translateX(-50%); }
+}
+
+/* ===== PROBLEM SECTION ===== */
+.problem {
+  padding:80px 0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(253,248,240,.6) 0%,transparent 70%),
+             linear-gradient(180deg,#E8DCC8,#F0E6D3);
+}
+.section-label {
+  display:inline-block;
+  background:rgba(200,137,46,.1);
+  color:#C8892E;
+  padding:4px 14px;
+  border-radius:20px;
+  font-size:.78rem;
+  font-weight:600;
+  margin-bottom:12px;
+}
+.section-title {
+  font-size:2rem;
+  font-weight:800;
+  margin-bottom:12px;
+  line-height:1.35;
+}
+.section-sub {
+  font-size:1rem;
+  color:#666;
+  margin-bottom:40px;
+  max-width:560px;
+}
+.problem__grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.pain-card {
+  background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(240,230,211,.5));
+  border:1px solid rgba(200,137,46,.1);
+  border-radius:16px;
+  padding:32px 28px;
+  transition:transform .3s, box-shadow .3s;
+}
+.pain-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,.08); }
+.pain-card__icon {
+  width:52px; height:52px;
+  background:rgba(200,137,46,.1);
+  border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:18px;
+}
+.pain-card__icon svg { width:26px; height:26px; }
+.pain-card__title {
+  font-size:1.08rem;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.pain-card__text {
+  font-size:.88rem;
+  color:#666;
+  line-height:1.75;
+}
+
+/* ===== SOLUTION BENTO ===== */
+.solution {
+  padding:80px 0;
+  background:radial-gradient(ellipse at 70% 30%,rgba(45,122,79,.05) 0%,transparent 60%),
+             linear-gradient(180deg,#F0E6D3,#FDF8F0);
+}
+.bento-grid {
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:auto auto;
+  gap:0;
+}
+.bento-card {
+  background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(240,230,211,.4));
+  border:1px solid rgba(200,137,46,.08);
+  padding:32px 28px;
+  transition:transform .3s, box-shadow .3s;
+  position:relative;
+  overflow:hidden;
+}
+.bento-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,0,0,.07); z-index:2; }
+.bento-card--hero {
+  grid-column:span 3;
+  grid-row:span 2;
+  background:linear-gradient(145deg,#1A1A1A,#2a2a2a);
+  color:#fff;
+  border-radius:20px 0 0 20px;
+  padding:40px 36px;
+}
+.bento-card--hero .bento-card__title { color:#fff; }
+.bento-card--hero .bento-card__text { color:rgba(255,255,255,.65); }
+.bento-card--hero .bento-card__icon { background:rgba(200,137,46,.2); }
+.bento-card--wide {
+  grid-column:span 3;
+  border-radius:0 20px 0 0;
+}
+.bento-card--small1 { grid-column:span 2; }
+.bento-card--small2 { grid-column:span 2; }
+.bento-card--small3 { grid-column:span 2; border-radius:0 0 20px 0; }
+.bento-card__icon {
+  width:48px; height:48px;
+  background:rgba(45,122,79,.1);
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:16px;
+}
+.bento-card__icon svg { width:24px; height:24px; }
+.bento-card__icon--amber { background:rgba(200,137,46,.1); }
+.bento-card__title {
+  font-size:1.05rem;
+  font-weight:700;
+  margin-bottom:8px;
+}
+.bento-card__text {
+  font-size:.88rem;
+  color:#666;
+  line-height:1.75;
+}
+
+/* ===== PROCESS ===== */
+.process {
+  padding:80px 0;
+  background:radial-gradient(ellipse at 20% 80%,rgba(200,137,46,.06) 0%,transparent 60%),
+             linear-gradient(180deg,#FDF8F0,#F0E6D3);
+}
+.process__grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+.step-card {
+  background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(240,230,211,.45));
+  border:1px solid rgba(45,122,79,.12);
+  border-radius:16px;
+  padding:32px 28px;
+  text-align:center;
+  transition:transform .3s, box-shadow .3s;
+}
+.step-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,.08); }
+.step-card__icon {
+  width:64px; height:64px;
+  background:linear-gradient(135deg,rgba(45,122,79,.12),rgba(45,122,79,.08));
+  border-radius:16px;
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 18px;
+}
+.step-card__icon svg { width:32px; height:32px; }
+.step-card__title {
+  font-size:1.08rem;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.step-card__text {
+  font-size:.88rem;
+  color:#666;
+  line-height:1.75;
+}
+
+/* ===== AUTHORITY ===== */
+.authority {
+  padding:80px 0;
+  background:linear-gradient(180deg,#F0E6D3,#E8DCC8);
+}
+.counters {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin-bottom:48px;
+}
+.counter-card {
+  text-align:center;
+  padding:28px 20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.6),rgba(240,230,211,.3));
+  border-radius:16px;
+  border:1px solid rgba(200,137,46,.1);
+}
+.counter-card__number {
+  font-size:2.5rem;
+  font-weight:900;
+  color:#2D7A4F;
+  font-family:'Inter','Noto Kufi Arabic',sans-serif;
+  margin-bottom:4px;
+}
+.counter-card__label {
+  font-size:.88rem;
+  color:#666;
+  font-weight:500;
+}
+.testimonials { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.testimonial-card {
+  background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(240,230,211,.5));
+  border:1px solid rgba(200,137,46,.1);
+  border-radius:16px;
+  padding:28px 24px;
+  transition:transform .3s, box-shadow .3s;
+}
+.testimonial-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,0,0,.07); }
+.testimonial-card__stars {
+  color:#C8892E;
+  font-size:.95rem;
+  margin-bottom:12px;
+}
+.testimonial-card__text {
+  font-size:.9rem;
+  color:#444;
+  line-height:1.8;
+  margin-bottom:16px;
+}
+.testimonial-card__author {
+  display:flex; align-items:center; gap:12px;
+}
+.testimonial-card__avatar {
+  width:40px; height:40px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#E8DCC8,#C8892E);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:.8rem; color:#fff;
+}
+.testimonial-card__name {
+  font-weight:700;
+  font-size:.88rem;
+}
+.testimonial-card__role {
+  font-size:.78rem;
+  color:#888;
+}
+
+/* ===== CURRICULUM ===== */
+.curriculum {
+  padding:80px 0;
+  background:radial-gradient(ellipse at 60% 40%,rgba(200,137,46,.05) 0%,transparent 60%),
+             linear-gradient(180deg,#E8DCC8,#F0E6D3);
+}
+.module-list { max-width:800px; margin:0 auto; }
+.module-item {
+  background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(240,230,211,.4));
+  border:1px solid rgba(200,137,46,.1);
+  border-radius:14px;
+  margin-bottom:12px;
+  overflow:hidden;
+  transition:box-shadow .3s;
+}
+.module-item:hover { box-shadow:0 6px 20px rgba(0,0,0,.06); }
+.module-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 24px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:.95rem;
+}
+.module-header__arrow {
+  transition:transform .3s;
+  width:20px;
+  height:20px;
+}
+.module-item.active .module-header__arrow { transform:rotate(180deg); }
+.module-body {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease;
+}
+.module-body__inner {
+  padding:0 24px 20px;
+  font-size:.88rem;
+  color:#555;
+  line-height:1.85;
+}
+.module-item.active .module-body { max-height:300px; }
+
+/* ===== PRICING ===== */
+.pricing {
+  padding:80px 0;
+  background:linear-gradient(180deg,#F0E6D3,#FDF8F0);
+}
+.pricing__grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; max-width:840px; margin:0 auto; }
+.pricing-card {
+  background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(240,230,211,.5));
+  border:1px solid rgba(200,137,46,.12);
+  border-radius:20px;
+  padding:36px 32px;
+  text-align:center;
+  transition:transform .3s, box-shadow .3s;
+}
+.pricing-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,.08); }
+.pricing-card--featured {
+  background:linear-gradient(145deg,#1A1A1A,#2a2a2a);
+  color:#fff;
+  border:2px solid #C8892E;
+  position:relative;
+  transform:scale(1.03);
+}
+.pricing-card--featured:hover { transform:scale(1.03) translateY(-6px); box-shadow:0 20px 50px rgba(200,137,46,.2); }
+.pricing-card__badge {
+  position:absolute;
+  top:-14px;
+  right:50%;
+  transform:translateX(50%);
+  background:linear-gradient(135deg,#C8892E,#D4993F);
+  color:#fff;
+  padding:4px 18px;
+  border-radius:20px;
+  font-size:.78rem;
+  font-weight:700;
+}
+.pricing-card__name {
+  font-size:1.1rem;
+  font-weight:700;
+  margin-bottom:8px;
+}
+.pricing-card__price {
+  font-size:2.8rem;
+  font-weight:900;
+  font-family:'Inter','Noto Kufi Arabic',sans-serif;
+  margin-bottom:4px;
+}
+.pricing-card__price span { font-size:1rem; font-weight:500; }
+.pricing-card__period {
+  font-size:.82rem;
+  color:#888;
+  margin-bottom:24px;
+}
+.pricing-card--featured .pricing-card__period { color:rgba(255,255,255,.5); }
+.pricing-card__features {
+  text-align:right;
+  margin-bottom:28px;
+}
+.pricing-card__features li {
+  padding:8px 0;
+  font-size:.88rem;
+  border-bottom:1px solid rgba(200,137,46,.08);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.pricing-card--featured .pricing-card__features li { border-color:rgba(255,255,255,.08); }
+.pricing-card__features li svg { flex-shrink:0; }
+.pricing-card__btn {
+  display:inline-block;
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:1rem;
+  transition:transform .25s, box-shadow .25s;
+}
+.pricing-card__btn--basic {
+  background:rgba(200,137,46,.1);
+  color:#C8892E;
+  border:2px solid #C8892E;
+}
+.pricing-card__btn--basic:hover { background:rgba(200,137,46,.18); transform:translateY(-2px); }
+.pricing-card__btn--premium {
+  background:linear-gradient(135deg,#C8892E,#D4993F);
+  color:#fff;
+}
+.pricing-card__btn--premium:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,137,46,.35); }
+.guarantee {
+  text-align:center;
+  margin-top:40px;
+  padding:24px;
+  background:linear-gradient(145deg,rgba(45,122,79,.06),rgba(45,122,79,.03));
+  border-radius:14px;
+  border:1px solid rgba(45,122,79,.12);
+  max-width:600px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.guarantee__icon { font-size:1.8rem; margin-bottom:6px; }
+.guarantee__title { font-weight:700; font-size:1rem; margin-bottom:4px; }
+.guarantee__text { font-size:.85rem; color:#555; line-height:1.75; }
+
+/* ===== FAQ ===== */
+.faq {
+  padding:80px 0;
+  background:radial-gradient(ellipse at 40% 60%,rgba(200,137,46,.04) 0%,transparent 60%),
+             linear-gradient(180deg,#FDF8F0,#F0E6D3);
+}
+.faq-list { max-width:760px; margin:0 auto; }
+.faq-item {
+  background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(240,230,211,.4));
+  border:1px solid rgba(200,137,46,.1);
+  border-radius:14px;
+  margin-bottom:10px;
+  overflow:hidden;
+  transition:box-shadow .3s;
+}
+.faq-item:hover { box-shadow:0 4px 16px rgba(0,0,0,.05); }
+.faq-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 24px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:.92rem;
+}
+.faq-header__arrow {
+  transition:transform .3s;
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+}
+.faq-item.active .faq-header__arrow { transform:rotate(180deg); }
+.faq-body {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease;
+}
+.faq-body__inner {
+  padding:0 24px 18px;
+  font-size:.86rem;
+  color:#555;
+  line-height:1.85;
+}
+.faq-item.active .faq-body { max-height:300px; }
+
+/* ===== FINAL CTA ===== */
+.final-cta {
+  padding:80px 0;
+  background:linear-gradient(135deg,#C8892E 0%,#D4993F 50%,#E8B84D 100%);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.final-cta::before {
+  content:'';
+  position:absolute;
+  top:-50%; left:-50%;
+  width:200%; height:200%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.12) 0%,transparent 60%);
+}
+.final-cta__title {
+  font-size:2.2rem;
+  font-weight:900;
+  color:#fff;
+  margin-bottom:14px;
+  position:relative;
+}
+.final-cta__sub {
+  font-size:1.05rem;
+  color:rgba(255,255,255,.85);
+  margin-bottom:28px;
+  max-width:500px;
+  margin-left:auto;
+  margin-right:auto;
+  position:relative;
+}
+.final-cta__btn {
+  display:inline-block;
+  background:#1A1A1A;
+  color:#fff;
+  padding:16px 40px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:1.1rem;
+  transition:transform .25s, box-shadow .25s;
+  position:relative;
+}
+.final-cta__btn:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,.3); }
+
+/* ===== FOOTER ===== */
+.footer {
+  background:#1A1A1A;
+  color:rgba(255,255,255,.6);
+  padding:48px 0 24px;
+}
+.footer__grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:32px;
+  margin-bottom:36px;
+}
+.footer__brand { font-weight:700; font-size:1.1rem; color:#fff; margin-bottom:10px; }
+.footer__brand-text { font-size:.82rem; line-height:1.75; }
+.footer__heading { font-weight:700; color:#fff; margin-bottom:12px; font-size:.88rem; }
+.footer__links a {
+  display:block;
+  font-size:.82rem;
+  padding:4px 0;
+  color:rgba(255,255,255,.5);
+  transition:color .25s;
+}
+.footer__links a:hover { color:#C8892E; }
+.footer__bottom {
+  border-top:1px solid rgba(255,255,255,.08);
+  padding-top:20px;
+  text-align:center;
+  font-size:.78rem;
+  color:rgba(255,255,255,.35);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px) {
+  .hero__grid { grid-template-columns:1fr; gap:40px; }
+  .hero__content { order:1; }
+  .hero__mockup { order:2; }
+  .hero__title { font-size:2.2rem; }
+  .bento-grid { grid-template-columns:repeat(3,1fr); }
+  .bento-card--hero { grid-column:span 3; border-radius:20px 20px 0 0; }
+  .bento-card--wide { grid-column:span 3; border-radius:0; }
+  .bento-card--small1 { grid-column:span 1; }
+  .bento-card--small2 { grid-column:span 1; }
+  .bento-card--small3 { grid-column:span 1; border-radius:0 0 20px 20px; }
+  .problem__grid { grid-template-columns:1fr 1fr; }
+  .process__grid { grid-template-columns:1fr; gap:20px; }
+  .counters { grid-template-columns:1fr 1fr 1fr; }
+  .testimonials { grid-template-columns:1fr 1fr; }
+  .pricing__grid { grid-template-columns:1fr 1fr; }
+  .footer__grid { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:768px) {
+  .header__nav { display:none; }
+  .mobile-menu-btn { display:block; }
+  .hero__title { font-size:1.8rem; }
+  .hero__buttons { flex-direction:column; }
+  .bento-grid { grid-template-columns:1fr; }
+  .bento-card--hero,
+  .bento-card--wide,
+  .bento-card--small1,
+  .bento-card--small2,
+  .bento-card--small3 { grid-column:span 1; border-radius:14px; }
+  .bento-card--hero { border-radius:14px; }
+  .bento-card--small3 { border-radius:14px; }
+  .problem__grid { grid-template-columns:1fr; }
+  .counters { grid-template-columns:1fr; gap:14px; }
+  .testimonials { grid-template-columns:1fr; }
+  .pricing__grid { grid-template-columns:1fr; max-width:400px; }
+  .pricing-card--featured { transform:scale(1); }
+  .pricing-card--featured:hover { transform:translateY(-6px); }
+  .section-title { font-size:1.6rem; }
+  .final-cta__title { font-size:1.6rem; }
+  .footer__grid { grid-template-columns:1fr; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="header">
+  <div class="header__logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <rect width="28" height="28" rx="8" fill="url(#lg1)"/>
+      <path d="M8 14.5L12 18.5L20 10.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs><linearGradient id="lg1" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#C8892E"/><stop offset="1" stop-color="#D4993F"/></linearGradient></defs>
+    </svg>
+    Affiliate Mastery
+  </div>
+  <nav class="header__nav">
+    <a href="#features">المميزات</a>
+    <a href="#process">كيف يعمل</a>
+    <a href="#curriculum">المنهج</a>
+    <a href="#pricing">الأسعار</a>
+    <a href="#faq">الأسئلة</a>
+    <a class="header__cta" href="#pricing">ابدأ الآن</a>
+  </nav>
+  <button class="mobile-menu-btn" aria-label="القائمة">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__content reveal">
+        <span class="hero__eyebrow">🚀 الدورة الأكثر شمولاً بالعربية</span>
+        <h1 class="hero__title">احترف <span class="accent">التسويق بالعمولة</span> وابنِ مصدر دخل مستدام</h1>
+        <p class="hero__sub">تعلّم الاستراتيجيات الحقيقية التي يستخدمها المحترفون لتحقيق أرباح مستمرة من التسويق بالعمولة — خطوة بخطوة، من الصفر إلى الاحتراف.</p>
+        <div class="hero__buttons">
+          <a href="#pricing" class="btn-primary">سجّل الآن وابدأ الرحلة</a>
+          <a href="#process" class="btn-outline">كيف ستعمل؟</a>
+        </div>
+        <div class="hero__trust">
+          <div class="hero__avatars">
+            <div class="hero__avatar">أ</div>
+            <div class="hero__avatar">م</div>
+            <div class="hero__avatar">س</div>
+            <div class="hero__avatar">ر</div>
+          </div>
+          <span class="hero__trust-text"><strong>+2,400</strong> طالب مسجّل بالفعل</span>
+        </div>
+      </div>
+      <div class="hero__mockup reveal">
+        <div class="mockup-card">
+          <div class="mockup-card__label">إجمالي الأرباح</div>
+          <div class="mockup-card__amount">$12,847</div>
+          <div class="mockup-card__stats">
+            <div class="mockup-stat">
+              <div class="mockup-stat__value">347</div>
+              <div class="mockup-stat__label">طلب</div>
+            </div>
+            <div class="mockup-stat">
+              <div class="mockup-stat__value">8.4%</div>
+              <div class="mockup-stat__label">معدل تحويل</div>
+            </div>
+            <div class="mockup-stat">
+              <div class="mockup-stat__value">$37</div>
+              <div class="mockup-stat__label">متوسط</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LOGO MARQUEE ========== -->
+<section class="marquee-section">
+  <div class="marquee-section__title">شبكات عمولة نعمل معها</div>
+  <div class="marquee">
+    <div class="marquee__track">
+      <span class="marquee__item">Amazon Associates</span>
+      <span class="marquee__item">ShareASale</span>
+      <span class="marquee__item">CJ Affiliate</span>
+      <span class="marquee__item">ClickBank</span>
+      <span class="marquee__item">Rakuten</span>
+      <span class="marquee__item">Impact</span>
+      <span class="marquee__item">Awin</span>
+      <span class="marquee__item">PartnerStack</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee__item">Amazon Associates</span>
+      <span class="marquee__item">ShareASale</span>
+      <span class="marquee__item">CJ Affiliate</span>
+      <span class="marquee__item">ClickBank</span>
+      <span class="marquee__item">Rakuten</span>
+      <span class="marquee__item">Impact</span>
+      <span class="marquee__item">Awin</span>
+      <span class="marquee__item">PartnerStack</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROBLEM ========== -->
+<section class="problem" id="features">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">المشكلة</span>
+      <h2 class="section-title">لماذا يفشل معظم المبتدئين في التسويق بالعمولة؟</h2>
+      <p class="section-sub">الواقع أن 90% من المبتدئين يتركون التسويق بالعمولة خلال الأشهر الثلاثة الأولى — وهذه الأسباب الثلاثة هي السبب الرئيسي</p>
+    </div>
+    <div class="problem__grid">
+      <div class="pain-card reveal">
+        <div class="pain-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C8892E" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <h3 class="pain-card__title">محتوى عشوائي بلا استراتيجية</h3>
+        <p class="pain-card__text">تنشر محتوى بشكل عشوائي بدون خطة واضحة، فلا تجذب الجمهور المناسب ولا تحقق أي مبيعات حقيقية. النتيجة؟ إحباط وإهدار للوقت.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C8892E" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <h3 class="pain-card__title">تشتت بين المصادر المتناقضة</h3>
+        <p class="pain-card__text">مئات الفيديوهات والمقالات المتناقضة تخلق حالة من التشتت الكامل — لا تعرف من تُصدّق ولا أي طريقة تتبع، فتبقى في خانة التعلم بلا تطبيق.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C8892E" stroke-width="2" stroke-linecap="round"><path d="M3 3h18v18H3z"/><path d="M9 3v18M3 9h18"/></svg>
+        </div>
+        <h3 class="pain-card__title">غياب نظام التتبع والتحليل</h3>
+        <p class="pain-card__text">بدون بيانات واضحة عن أدائك، تعمى عن ما ينجح وما يفشل. فلا تحسّن استراتيجيتك وتبقى تدور في حلقة مفرغة بلا تقدم ملموس.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SOLUTION BENTO ========== -->
+<section class="solution">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">الحل</span>
+      <h2 class="section-title">كل ما تحتاجه لتنجح في التسويق بالعمولة</h2>
+      <p class="section-sub">منهجية مُجرّبة تغطي كل الجوانب — من اختيار النيش إلى تحقيق أول مبيعاتك وتوسيع أعمالك</p>
+    </div>
+    <div class="bento-grid">
+      <!-- Hero card -->
+      <div class="bento-card bento-card--hero reveal">
+        <div class="bento-card__icon bento-card__icon--amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C8892E" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3 class="bento-card__title">منهجية affiliate mastery الشاملة</h3>
+        <p class="bento-card__text">نظام مُتكامل يأخذك من الصفر المطلق إلى تحقيق أرباح مستمرة. كل خطوة مبنية على استراتيجيات حقيقية جرّبها +2,400 طالب قبلك. لن تحتاج لأي مصدر آخر — كل شيء بين يديك في مكان واحد.</p>
+      </div>
+      <!-- Wide card -->
+      <div class="bento-card bento-card--wide reveal">
+        <div class="bento-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2D7A4F" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h3 class="bento-card__title">اختيار النيش الرابح</h3>
+        <p class="bento-card__text">تعلّم كيف تكتشف الأسواق الخفية ذات الطلب العالي والمنافسة المنخفضة — وتحدد المنتجات التي ستحقق لك أعلى عمولة.</p>
+      </div>
+      <!-- Small card 1 -->
+      <div class="bento-card bento-card--small1 reveal">
+        <div class="bento-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2D7A4F" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 class="bento-card__title">بناء المحتوى المحوّل</h3>
+        <p class="bento-card__text">صِن محتوى يجذب الزوار ويحوّلهم لمشترين بأساليب نفسية مُجرّبة.</p>
+      </div>
+      <!-- Small card 2 -->
+      <div class="bento-card bento-card--small2 reveal">
+        <div class="bento-card__icon bento-card__icon--amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C8892E" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3 class="bento-card__title">تحليل الأداء</h3>
+        <p class="bento-card__text">تتبّع بياناتك وحسّن كل خطوة في قمع المبيعات لتحقيق أرباح أكبر.</p>
+      </div>
+      <!-- Small card 3 -->
+      <div class="bento-card bento-card--small3 reveal">
+        <div class="bento-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2D7A4F" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3 class="bento-card__title">الترافيك المدفوع</h3>
+        <p class="bento-card__text">استثمر في إعلانات تحقق عائد مضاعف مع ميزانية ذكية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROCESS ========== -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">الطريقة</span>
+      <h2 class="section-title">ثلاث خطوات تفصلك عن أول عمولة</h2>
+      <p class="section-sub">لا تحتاج لخبرة تقنية أو رأس مال كبير — فقط اتّبع هذه الخطوات</p>
+    </div>
+    <div class="process__grid">
+      <div class="step-card reveal">
+        <div class="step-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2D7A4F" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3 class="step-card__title">١. اكتشف وسطك المربح</h3>
+        <p class="step-card__text">اختر Niché بناءً على بحث حقيقي عن الكلمات المفتاحية ومستوى المنافسة والعمولات المتاحة. نعطيك الأدوات والقوالب الجاهزة.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2D7A4F" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </div>
+        <h3 class="step-card__title">٢. أنشئ المحتوى الذكي</h3>
+        <p class="step-card__text">ابنِ مراجعات مقارنة ومقالات تحويل تستهدف نوايا الشراء. نعلمك الصياغة التي تبيع بدون أن تبدو مندوب مبيعات.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2D7A4F" stroke-width="2" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <h3 class="step-card__title">٣. درّ الترافيك وحلّق</h3>
+        <p class="step-card__text">طبّق استراتيجيات SEO والتسويق عبر وسائل التواصل والإعلانات المدفوعة لجذب تدفق مستمر من الزوار المهتمين بمحتواك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== AUTHORITY ========== -->
+<section class="authority">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">الثقة</span>
+      <h2 class="section-title">أرقام تتحدث عن نفسها</h2>
+      <p class="section-sub">انضم لأكثر من 2,400 طالب غيّروا مسارهم المالي حقاً</p>
+    </div>
+    <div class="counters reveal">
+      <div class="counter-card">
+        <div class="counter-card__number" data-target="2400">0</div>
+        <div class="counter-card__label">طالب مسجّل</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-card__number" data-target="94">0</div>
+        <div class="counter-card__label">% نسبة الرضا</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-card__number" data-target="15000">0</div>
+        <div class="counter-card__label">$ متوسط أرباح الخريجين</div>
+      </div>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-card__stars">★★★★★</div>
+        <p class="testimonial-card__text">خلال شهرين فقط من تطبيق المنهجية، حققت أول 500$ عمولة. المحتوى عملي ومباشر بدون حشو — أفضل استثمار لي هذا العام.</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">أ</div>
+          <div>
+            <div class="testimonial-card__name">أحمد الخالدي</div>
+            <div class="testimonial-card__role">مسوّق عمولة مستقل</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-card__stars">★★★★★</div>
+        <p class="testimonial-card__text">كنت ضائعاً بين مئات الفيديوهات. هذه الدورة رتّبت كل شيء ووضعتني على طريق واضح. الآن أحقق دخلاً مستمراً من موقعي.</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">س</div>
+          <div>
+            <div class="testimonial-card__name">سارة المنصوري</div>
+            <div class="testimonial-card__role">صاحبة مدونة ربحية</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-card__stars">★★★★★</div>
+        <p class="testimonial-card__text">أفضل ما في الدورة هو مجتمع الدعم. كل سؤال يُجاب عليه بسرعة والتحديثات مستمرة. هذا ليس مجرد كورس —ه منظومة كاملة.</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">م</div>
+          <div>
+            <div class="testimonial-card__name">محمد العتيبي</div>
+            <div class="testimonial-card__role">رائد أعمال إلكتروني</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CURRICULUM ========== -->
+<section class="curriculum" id="curriculum">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">المنهج</span>
+      <h2 class="section-title">ما ستتعلمه بالتفصيل</h2>
+      <p class="section-sub">ست وحدات شاملة تأخذك خطوة بخطوة من البداية إلى الأرباح</p>
+    </div>
+    <div class="module-list reveal">
+      <div class="module-item">
+        <div class="module-header">
+          <span>الوحدة ١: أساسيات التسويق بالعمولة</span>
+          <svg class="module-header__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="module-body">
+          <div class="module-body__inner">فهم النظام البيئي للتسويق بالعمولة، أنواع البرامج، كيف تسجّل في شبكات العمولة الكبرى، ووضع أهدافك المالية الأولى. ستتعلم المصطلحات الأساسية وكيف تعمل آلية العمولة من الداخل.</div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-header">
+          <span>الوحدة ٢: اكتشاف النيش المثالي</span>
+          <svg class="module-header__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="module-body">
+          <div class="module-body__inner">أدوات بحث الكلمات المفتاحية، تحليل المنافسة، تقييم ربحية النيش، اختيار المنتجات ذات العمولات العالية. أمثلة عملية على أسواق رابحة وكيف تدخلها بذكاء.</div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-header">
+          <span>الوحدة ٣: بناء المنصة الرقمية</span>
+          <svg class="module-header__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="module-body">
+          <div class="module-body__inner">إنشاء مدونة ووردبريس محسّنة للتحويل، إعداد صفحات الهبوط، تصميم تجربة مستخدم تبقي الزائر وتهمّه بالشراء. قوالب جاهزة وتعليمات خطوة بخطوة.</div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-header">
+          <span>الوحدة ٤: صناعة المحتوى الذي يبيع</span>
+          <svg class="module-header__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="module-body">
+          <div class="module-body__inner">كتابة مراجعات المنتجات، مقالات المقارنة، أدلة الشراء، واستخدام تحسين محركات البحث (SEO) لتحقيق تصدّر جوجل. أسرار الصياغة النفسية التي تدفع للشراء.</div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-header">
+          <span>الوحدة ٥: استراتيجيات الترافيك</span>
+          <svg class="module-header__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="module-body">
+          <div class="module-body__inner">SEO المتقدم، التسويق عبر البريد الإلكتروني، إعلانات Google وFacebook، التسويق عبر المؤثرين، وبناء وجود على وسائل التواصل يجذب ترافيك مجاني مستدام.</div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-header">
+          <span>الوحدة ٦: التحليل والتوسيع</span>
+          <svg class="module-header__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="module-body">
+          <div class="module-body__inner">إعداد Google Analytics وحسابات التتبع، اختبار A/B، تحسين معدل التحويل، توسيع المحتوى، والانتقال من دخل جانبي إلى عمل احترافي كامل.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRICING ========== -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <span class="section-label">الأسعار</span>
+      <h2 class="section-title">اختر خطتك وانطلق اليوم</h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto;">ضمان استرداد كامل خلال 30 يوم — لا مخاطر عليك</p>
+    </div>
+    <div class="pricing__grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-card__name">الباقة الأساسية</div>
+        <div class="pricing-card__price">$97</div>
+        <div class="pricing-card__period">دفعة واحدة — وصول مدى الحياة</div>
+        <ul class="pricing-card__features">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2D7A4F" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>الوحدات ١-٤ الكاملة</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2D7A4F" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>قوالب محتوى جاهزة</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2D7A4F" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>دعم عبر البريد</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2D7A4F" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>تحديثات مجانية</li>
+          <li style="opacity:.35"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>مجتمع الخريجين الخاص</li>
+          <li style="opacity:.35"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>جلسات استشارية مباشرة</li>
+        </ul>
+        <a href="#" class="pricing-card__btn pricing-card__btn--basic">ابدأ بالأساسية</a>
+      </div>
+      <div class="pricing-card pricing-card--featured reveal">
+        <div class="pricing-card__badge">⭐ الأكثر طلباً</div>
+        <div class="pricing-card__name" style="margin-top:8px;">الباقة الاحترافية</div>
+        <div class="pricing-card__price">$297</div>
+        <div class="pricing-card__period">دفعة واحدة — وصول مدى الحياة</div>
+        <ul class="pricing-card__features">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8892E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>كل الوحدات الست الكاملة</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8892E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>قوالب + أدوات بحث الكلمات</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8892E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>مجتمع الخريجين الخاص</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8892E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>جلسات استشارية شهرية</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8892E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>كتيب استراتيجيات متقدم</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8892E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>تحديثات + إضافة وحدات جديدة</li>
+        </ul>
+        <a href="#" class="pricing-card__btn pricing-card__btn--premium">سجّل في الاحترافية</a>
+      </div>
+    </div>
+    <div class="guarantee reveal">
+      <div class="guarantee__icon">🛡️</div>
+      <div class="guarantee__title">ضمان استرداد كامل خلال 30 يوم</div>
+      <p class="guarantee__text">جرب الدورة كاملة لمدة 30 يوم. إن لم تكن راضياً بنسبة 100%، نعيد لك كل قرشك — بدون أسئلة وبدون تعقيدات. نحن واثقون من القيمة التي ستحصل عليها.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <span class="section-label">الأسئلة الشائعة</span>
+      <h2 class="section-title">إجابات على أسئلتك</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-header">
+          <span>هل الدورة مناسبة لي حتى لو لم أعرف شيئاً عن التسويق بالعمولة؟</span>
+          <svg class="faq-header__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-body"><div class="faq-body__inner">بالتأكيد! الدورة مصممة للمبتدئين تماماً. نبني معرفتك من أساسيات الصفر خطوة بخطوة. لست بحاجة لأي خبرة تقنية أو تسويقية سابقة.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header">
+          <span>كم الوقت المطلوب لتحقيق أول أرباح؟</span>
+          <svg class="faq-header__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-body"><div class="faq-body__inner">مع الالتزام بتخصيص ساعتين يومياً، يستطيع معظم الطلاب تحقيق أول عمولاتهم خلال 4-8 أسابيع. النتائج تختلف حسب النيش وجهدك.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header">
+          <span>هل أحتاج لميزانية إعلانية؟</span>
+          <svg class="faq-header__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-body"><div class="faq-body__inner">لا. نعلمك استراتيجيات ترافيك مجاني عبر SEO والمحتوى. الإعلانات المدفوعة اختيارية لتسريع النتائج لكنها ليست ضرورية للبدء.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header">
+          <span>هل الدورة محدّثة لسنة 2026؟</span>
+          <svg class="faq-header__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-body"><div class="faq-body__inner">نعم! الدورة تُحدَّث باستمرار. آخر تحديث كان في مايو 2026 ويشمل أحدث استراتيجيات SEO وتغييرات خوارزميات جوجل وسياسات العمولة الجديدة.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header">
+          <span>ما الفرق بين الباقة الأساسية والاحترافية؟</span>
+          <svg class="faq-header__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-body"><div class="faq-body__inner">الباقة الأساسية تمنحك الوحدات 1-4 والقوالب الأساسية. الباقة الاحترافية تشمل كل الوحدات الست + مجتمع الدعم الخاص + جلسات استشارية شهرية + كتيب الاستراتيجيات المتقدمة + التحديثات المستمرة.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header">
+          <span>هل يمكنني الوصول للمحتوى مدى الحياة؟</span>
+          <svg class="faq-header__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-body"><div class="faq-body__inner">نعم! كلا الباقتين تمنحك وصولاً مدى الحياة لكل المحتوى بما فيه التحديثات المستقبلية. تدفع مرة واحدة وتستفيد دائماً.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FINAL CTA ========== -->
+<section class="final-cta">
+  <div class="container reveal">
+    <h2 class="final-cta__title">جاهز لتبدأ رحلتك نحو الحرية المالية؟</h2>
+    <p class="final-cta__sub">انضم لأكثر من 2,400 طالب حقّقوا نتائج حقيقية. ابدأ اليوم وغيّر مسارك المالي للأبد.</p>
+    <a href="#pricing" class="final-cta__btn">سجّل الآن — ابدأ فوراً</a>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">Affiliate Mastery</div>
+        <p class="footer__brand-text">منهجية مُتكاملة لتعلم التسويق بالعمولة من الصفر إلى الاحتراف. محتوى عملي محدّث يضمن لك نتائج حقيقية.</p>
+      </div>
+      <div>
+        <div class="footer__heading">الدورة</div>
+        <div class="footer__links">
+          <a href="#curriculum">المنهج</a>
+          <a href="#pricing">الأسعار</a>
+          <a href="#faq">الأسئلة الشائعة</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__heading">الشركة</div>
+        <div class="footer__links">
+          <a href="#">من نحن</a>
+          <a href="#">المدونة</a>
+          <a href="#">تواصل معنا</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__heading">قانوني</div>
+        <div class="footer__links">
+          <a href="#">سياسة الخصوصية</a>
+          <a href="#">شروط الاستخدام</a>
+          <a href="#">سياسة الاسترداد</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      © 2026 Affiliate Mastery. جميع الحقوق محفوظة.
+    </div>
+  </div>
+</footer>
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+// ===== SCROLL REVEAL =====
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealElements.forEach(el => revealObserver.observe(el));
+
+// ===== COUNTER ANIMATION =====
+const counterElements = document.querySelectorAll('.counter-card__number');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      if (!target) return;
+      const duration = 2000;
+      const startTime = performance.now();
+      const animate = (currentTime) => {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * target);
+        el.textContent = current.toLocaleString();
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          el.textContent = target.toLocaleString();
+        }
+      };
+      requestAnimationFrame(animate);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counterElements.forEach(el => counterObserver.observe(el));
+
+// ===== MODULE ACCORDION =====
+document.querySelectorAll('.module-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const item = header.parentElement;
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.module-item.active').forEach(i => i.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  });
+});
+
+// ===== FAQ ACCORDION =====
+document.querySelectorAll('.faq-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const item = header.parentElement;
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item.active').forEach(i => i.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
